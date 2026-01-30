@@ -1,0 +1,15 @@
+# Render Blueprint: one web service for the RocketReach export API
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: rocketreach-export
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: ROCKETREACH_API_KEY
+        sync: false
+      - key: GOOGLE_DRIVE_FOLDER_ID
+        sync: false
+      - key: GOOGLE_DRIVE_CREDENTIALS_JSON
+        sync: false
